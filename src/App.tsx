@@ -1,5 +1,9 @@
 import { useEffect, useState } from 'react';
 import { content, EMAIL, Lang, PHONE_DISPLAY, PHONE_WA, waLink } from './content';
+import Legal, { LegalPage } from './Legal';
+
+const LEGAL_PAGES: LegalPage[] = ['aviso-legal', 'privacidad', 'cookies'];
+const readRoute = () => window.location.hash.replace('#', '') as LegalPage | string;
 
 const WaIcon = ({ className = 'w-5 h-5' }: { className?: string }) => (
   <svg className={className} fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -39,6 +43,17 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const t = content[lang];
+  const [route, setRoute] = useState<string>(readRoute);
+  const legal = LEGAL_PAGES.includes(route as LegalPage) ? (route as LegalPage) : null;
+
+  useEffect(() => {
+    const onHash = () => {
+      setRoute(readRoute());
+      if (LEGAL_PAGES.includes(readRoute() as LegalPage)) window.scrollTo(0, 0);
+    };
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
 
   const [form, setForm] = useState({ name: '', business: '', town: '', interest: '', message: '' });
 
@@ -58,8 +73,14 @@ export default function App() {
   }, []);
 
   const go = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
     setMenuOpen(false);
+    if (legal) {
+      history.pushState(null, '', window.location.pathname);
+      setRoute('');
+      setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }), 50);
+      return;
+    }
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   };
 
   const navItems: [string, string][] = [
@@ -148,6 +169,11 @@ export default function App() {
         )}
       </header>
 
+      {legal ? (
+        <main className="relative">
+          <Legal page={legal} backLabel={lang === 'es' ? 'Volver al inicio' : 'Back to home'} />
+        </main>
+      ) : (
       <main className="relative">
         {/* Hero */}
         <section id="home" className="relative px-5 pb-20 pt-36 lg:px-8 lg:pt-44">
@@ -369,6 +395,7 @@ export default function App() {
           </div>
         </section>
       </main>
+      )}
 
       <footer className="border-t border-slate-800 px-5 py-10 lg:px-8">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-sm text-slate-400 md:flex-row">
@@ -382,6 +409,11 @@ export default function App() {
             </p>
             <p>
               © {new Date().getFullYear()} PureGrid. {t.footer.rights}
+            </p>
+            <p className="mt-2 space-x-4">
+              <a href="#aviso-legal" className="hover:text-sky-300">{lang === 'es' ? 'Aviso legal' : 'Legal notice'}</a>
+              <a href="#privacidad" className="hover:text-sky-300">{lang === 'es' ? 'Privacidad' : 'Privacy'}</a>
+              <a href="#cookies" className="hover:text-sky-300">Cookies</a>
             </p>
           </div>
         </div>
