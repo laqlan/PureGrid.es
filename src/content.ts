@@ -151,8 +151,8 @@ export const content: Record<Lang, Content> = {
       subtitle: 'Webs y tiendas que he diseñado y desarrollado.',
       visit: 'Ver web',
       items: [
-        { name: 'Maison Lowrie', type: 'Tienda online de moda', text: 'Tienda Shopify de moda masculina: diseño, catálogo, pagos y marketing.', tag: 'E-commerce' },
-        { name: '20Mae', type: 'Marca de moda femenina', text: 'Lanzamiento de marca y tienda online con tema a medida.', tag: 'E-commerce' },
+        { name: 'Maison Lowrie', url: 'https://maisonlowrie.com', type: 'Tienda online de moda', text: 'Tienda Shopify de moda masculina: diseño, catálogo, pagos y marketing.', tag: 'E-commerce' },
+        { name: '20Mae', url: 'https://twentymae.com', type: 'Marca de moda femenina', text: 'Lanzamiento de marca y tienda online con tema a medida.', tag: 'E-commerce' },
         { name: 'Solfy', type: 'Empresa de energía solar', text: 'Web de captación de clientes para instalaciones solares, con formularios y llamadas a la acción.', tag: 'Captación' },
         { name: 'Lavandería y servicios turísticos', type: 'Negocio propio en Grecia', text: 'Web, reservas y marketing local para un negocio que superó los 250.000 € de facturación.', tag: 'Negocio local' },
       ],
@@ -295,8 +295,8 @@ export const content: Record<Lang, Content> = {
       subtitle: "Websites and shops I've designed and built.",
       visit: 'Visit site',
       items: [
-        { name: 'Maison Lowrie', type: 'Fashion online store', text: "Shopify menswear store: design, catalogue, payments and marketing.", tag: 'E-commerce' },
-        { name: '20Mae', type: "Women's fashion brand", text: 'Brand launch and online store with a custom theme.', tag: 'E-commerce' },
+        { name: 'Maison Lowrie', url: 'https://maisonlowrie.com', type: 'Fashion online store', text: "Shopify menswear store: design, catalogue, payments and marketing.", tag: 'E-commerce' },
+        { name: '20Mae', url: 'https://twentymae.com', type: "Women's fashion brand", text: 'Brand launch and online store with a custom theme.', tag: 'E-commerce' },
         { name: 'Solfy', type: 'Solar energy company', text: 'Lead-generation website for solar installations, with forms and clear calls to action.', tag: 'Lead gen' },
         { name: 'Laundry & tourism services', type: 'My own business in Greece', text: 'Website, bookings and local marketing for a business that passed €250,000 in revenue.', tag: 'Local business' },
       ],
