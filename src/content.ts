@@ -1,0 +1,349 @@
+export type Lang = 'es' | 'en';
+
+export const PHONE_DISPLAY = '+34 625 086 391';
+export const PHONE_WA = '34625086391';
+export const EMAIL = 'hello@puregrid.es';
+
+export const waLink = (text: string) =>
+  `https://wa.me/${PHONE_WA}?text=${encodeURIComponent(text)}`;
+
+type Pkg = {
+  id: string;
+  name: string;
+  price: string;
+  priceNote: string;
+  tagline: string;
+  features: string[];
+  cta: string;
+  highlight?: boolean;
+};
+
+type Content = {
+  nav: { services: string; packages: string; work: string; about: string; faq: string; contact: string };
+  hero: {
+    eyebrow: string;
+    title1: string;
+    title2: string;
+    subtitle: string;
+    ctaPrimary: string;
+    ctaSecondary: string;
+    waText: string;
+    badges: string[];
+  };
+  problem: { eyebrow: string; title: string; items: { title: string; text: string }[] };
+  packages: { eyebrow: string; title: string; subtitle: string; vat: string; items: Pkg[]; waText: (name: string) => string };
+  process: { eyebrow: string; title: string; steps: { title: string; text: string }[] };
+  work: { eyebrow: string; title: string; subtitle: string; items: { name: string; type: string; text: string; url?: string; tag: string }[]; visit: string };
+  about: { eyebrow: string; title: string; paragraphs: string[]; facts: { value: string; label: string }[] };
+  faq: { eyebrow: string; title: string; items: { q: string; a: string }[] };
+  contact: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    name: string;
+    business: string;
+    town: string;
+    interest: string;
+    interestOptions: string[];
+    message: string;
+    send: string;
+    note: string;
+    waIntro: string;
+    or: string;
+    callUs: string;
+    emailUs: string;
+  };
+  footer: { tagline: string; area: string; rights: string };
+  waFloat: string;
+};
+
+export const content: Record<Lang, Content> = {
+  es: {
+    nav: { services: 'Servicios', packages: 'Precios', work: 'Proyectos', about: 'Quién soy', faq: 'Preguntas', contact: 'Contacto' },
+    hero: {
+      eyebrow: 'Agencia web local · Marina Alta',
+      title1: 'Más clientes para tu negocio',
+      title2: 'desde Google y tu web',
+      subtitle:
+        'Webs rápidas, perfil de Google optimizado y reseñas para negocios de Moraira, Jávea, Calpe, Benissa y Dénia. Precios cerrados, trato directo y en tu idioma: español, inglés o italiano.',
+      ctaPrimary: 'Ver precios',
+      ctaSecondary: 'Escríbeme por WhatsApp',
+      waText: 'Hola Lachlan, he visto PureGrid y me gustaría más información.',
+      badges: ['Precio cerrado', 'Entrega en 7–14 días', 'Sin permanencia'],
+    },
+    problem: {
+      eyebrow: 'Por qué importa',
+      title: 'Tus clientes te buscan en el móvil antes de llamarte',
+      items: [
+        { title: 'Si no apareces en Google Maps, no existes', text: 'La mayoría de búsquedas locales terminan en el mapa. Un perfil completo, con fotos y reseñas, es lo primero que ven.' },
+        { title: 'Una web lenta o anticuada resta confianza', text: 'Una página clara, rápida y en varios idiomas convierte visitas en llamadas, reservas y mensajes de WhatsApp.' },
+        { title: 'Las reseñas venden por ti', text: 'Te ayudo a pedirlas de forma sencilla y constante, para que tu negocio destaque frente a la competencia de la zona.' },
+      ],
+    },
+    packages: {
+      eyebrow: 'Precios',
+      title: 'Tres paquetes claros. Sin sorpresas.',
+      subtitle: 'Elige el punto de partida. Todo se puede ampliar más adelante.',
+      vat: 'Precios sin IVA. Dominio y alojamiento del primer año incluidos en los paquetes web.',
+      waText: (name) => `Hola Lachlan, me interesa el paquete "${name}" de PureGrid.`,
+      items: [
+        {
+          id: 'google',
+          name: 'Google y Reseñas',
+          price: '149 €',
+          priceNote: 'pago único',
+          tagline: 'Aparece en Google Maps y gana confianza.',
+          features: [
+            'Alta o revisión completa de tu Perfil de Empresa en Google',
+            'Categorías, horarios, servicios y fotos optimizados',
+            'Descripción en español e inglés',
+            'Enlace y tarjeta QR para pedir reseñas',
+            'Plantillas de respuesta a reseñas',
+          ],
+          cta: 'Lo quiero',
+        },
+        {
+          id: 'web',
+          name: 'Web de una página',
+          price: '390 €',
+          priceNote: 'desde · pago único',
+          tagline: 'Tu negocio, claro y profesional, en una página.',
+          features: [
+            'Diseño a medida, rápido y adaptado al móvil',
+            'Botones de llamada, WhatsApp y cómo llegar',
+            'Hasta 2 idiomas (español + inglés)',
+            'SEO local básico y conexión con Google',
+            'Dominio y alojamiento el primer año',
+          ],
+          cta: 'Pedir presupuesto',
+          highlight: true,
+        },
+        {
+          id: 'care',
+          name: 'Web + Mantenimiento',
+          price: '590 €',
+          priceNote: 'desde + 39 €/mes',
+          tagline: 'Web completa y alguien que la cuida cada mes.',
+          features: [
+            'Web de varias secciones o páginas',
+            'Perfil de Google y reseñas incluidos',
+            'Cambios y actualizaciones cada mes',
+            'Publicaciones mensuales en Google',
+            'Informe mensual de visitas y contactos',
+          ],
+          cta: 'Hablemos',
+        },
+      ],
+    },
+    process: {
+      eyebrow: 'Cómo trabajo',
+      title: 'De la primera llamada a tu web online',
+      steps: [
+        { title: 'Charla de 15 minutos', text: 'Por WhatsApp, teléfono o en persona en la Marina Alta. Me cuentas tu negocio y tus objetivos.' },
+        { title: 'Propuesta y precio cerrado', text: 'Te envío qué incluye, plazos y precio final. Sin letra pequeña.' },
+        { title: 'Diseño y textos', text: 'Preparo la web o el perfil. Tú revisas y pides cambios.' },
+        { title: 'Publicación y seguimiento', text: 'Lo dejamos online y te enseño a sacarle partido. Si eliges mantenimiento, yo me encargo del resto.' },
+      ],
+    },
+    work: {
+      eyebrow: 'Proyectos',
+      title: 'Trabajo reciente',
+      subtitle: 'Webs y tiendas que he diseñado y desarrollado.',
+      visit: 'Ver web',
+      items: [
+        { name: 'Maison Lowrie', type: 'Tienda online de moda', text: 'Tienda Shopify de moda masculina: diseño, catálogo, pagos y marketing.', tag: 'E-commerce' },
+        { name: '20Mae', type: 'Marca de moda femenina', text: 'Lanzamiento de marca y tienda online con tema a medida.', tag: 'E-commerce' },
+        { name: 'Solfy', type: 'Empresa de energía solar', text: 'Web de captación de clientes para instalaciones solares, con formularios y llamadas a la acción.', tag: 'Captación' },
+        { name: 'Lavandería y servicios turísticos', type: 'Negocio propio en Grecia', text: 'Web, reservas y marketing local para un negocio que superó los 250.000 € de facturación.', tag: 'Negocio local' },
+      ],
+    },
+    about: {
+      eyebrow: 'Quién soy',
+      title: 'Hola, soy Lachlan',
+      paragraphs: [
+        'Crecí en Moraira y conozco bien a los negocios de la Marina Alta y a sus clientes, tanto locales como internacionales.',
+        'Antes de PureGrid cogestioné un negocio de servicios en Grecia que llevamos a más de 250.000 € de facturación, así que sé lo que necesita un negocio local: más llamadas, más reservas y menos complicaciones.',
+        'Hoy diseño webs, perfiles de Google y campañas digitales, y uso automatizaciones con IA para que los negocios ahorren tiempo en tareas del día a día.',
+      ],
+      facts: [
+        { value: 'ES · EN · IT', label: 'Idiomas' },
+        { value: '250k+ €', label: 'Facturación de mi negocio anterior' },
+        { value: 'Marina Alta', label: 'Trabajo en la zona' },
+      ],
+    },
+    faq: {
+      eyebrow: 'Preguntas',
+      title: 'Preguntas frecuentes',
+      items: [
+        { q: '¿Cuánto tarda una web?', a: 'Una web de una página suele estar lista en 7–14 días desde que tengo tus textos y fotos.' },
+        { q: '¿Tengo que firmar permanencia?', a: 'No. El mantenimiento es mensual y puedes cancelarlo cuando quieras.' },
+        { q: '¿Y si no tengo fotos ni textos?', a: 'Te ayudo a redactar los textos en español e inglés y te oriento con las fotos.' },
+        { q: '¿La web será mía?', a: 'Sí. El dominio y el contenido son tuyos.' },
+        { q: '¿Trabajas solo en la Marina Alta?', a: 'Me centro en la zona porque me gusta conocer a mis clientes en persona, pero trabajo con negocios de toda España.' },
+      ],
+    },
+    contact: {
+      eyebrow: 'Contacto',
+      title: 'Cuéntame sobre tu negocio',
+      subtitle: 'Respondo personalmente, normalmente el mismo día.',
+      name: 'Tu nombre',
+      business: 'Nombre del negocio',
+      town: 'Población',
+      interest: 'Me interesa',
+      interestOptions: ['Google y Reseñas', 'Web de una página', 'Web + Mantenimiento', 'No lo sé todavía'],
+      message: 'Mensaje (opcional)',
+      send: 'Enviar por WhatsApp',
+      note: 'Al enviar se abrirá WhatsApp con tu mensaje listo.',
+      waIntro: 'Hola Lachlan, te escribo desde puregrid.es.',
+      or: 'O si lo prefieres',
+      callUs: 'Llámame',
+      emailUs: 'Escríbeme',
+    },
+    footer: { tagline: 'Webs, Google y marketing digital para negocios locales.', area: 'Moraira · Marina Alta · Alicante', rights: 'Todos los derechos reservados.' },
+    waFloat: 'Hola Lachlan, tengo una pregunta sobre PureGrid.',
+  },
+  en: {
+    nav: { services: 'Services', packages: 'Pricing', work: 'Work', about: 'About', faq: 'FAQ', contact: 'Contact' },
+    hero: {
+      eyebrow: 'Local web agency · Marina Alta',
+      title1: 'More customers for your business',
+      title2: 'from Google and your website',
+      subtitle:
+        'Fast websites, optimised Google profiles and reviews for businesses in Moraira, Jávea, Calpe, Benissa and Dénia. Fixed prices, direct contact, in your language: English, Spanish or Italian.',
+      ctaPrimary: 'See pricing',
+      ctaSecondary: 'Message me on WhatsApp',
+      waText: 'Hi Lachlan, I saw PureGrid and would like more information.',
+      badges: ['Fixed price', 'Delivered in 7–14 days', 'No lock-in'],
+    },
+    problem: {
+      eyebrow: 'Why it matters',
+      title: 'Your customers search on their phone before they call',
+      items: [
+        { title: "If you're not on Google Maps, you don't exist", text: 'Most local searches end on the map. A complete profile with photos and reviews is the first thing people see.' },
+        { title: 'A slow or dated website costs trust', text: 'A clear, fast, multilingual page turns visits into calls, bookings and WhatsApp messages.' },
+        { title: 'Reviews sell for you', text: "I'll help you collect them simply and consistently, so you stand out from local competitors." },
+      ],
+    },
+    packages: {
+      eyebrow: 'Pricing',
+      title: 'Three clear packages. No surprises.',
+      subtitle: 'Pick a starting point. Everything can grow later.',
+      vat: 'Prices exclude VAT. Domain and first-year hosting included in website packages.',
+      waText: (name) => `Hi Lachlan, I'm interested in the PureGrid "${name}" package.`,
+      items: [
+        {
+          id: 'google',
+          name: 'Google & Reviews',
+          price: '€149',
+          priceNote: 'one-off',
+          tagline: 'Show up on Google Maps and build trust.',
+          features: [
+            'Set-up or full review of your Google Business Profile',
+            'Optimised categories, hours, services and photos',
+            'Description in English and Spanish',
+            'Review link and QR card',
+            'Review-reply templates',
+          ],
+          cta: 'I want this',
+        },
+        {
+          id: 'web',
+          name: 'One-page website',
+          price: '€390',
+          priceNote: 'from · one-off',
+          tagline: 'Your business, clear and professional, on one page.',
+          features: [
+            'Custom design, fast and mobile-first',
+            'Call, WhatsApp and directions buttons',
+            'Up to 2 languages (English + Spanish)',
+            'Basic local SEO and Google connection',
+            'Domain and hosting for the first year',
+          ],
+          cta: 'Get a quote',
+          highlight: true,
+        },
+        {
+          id: 'care',
+          name: 'Website + Care plan',
+          price: '€590',
+          priceNote: 'from + €39/month',
+          tagline: 'A full website and someone looking after it every month.',
+          features: [
+            'Multi-section or multi-page website',
+            'Google profile and reviews included',
+            'Monthly changes and updates',
+            'Monthly Google posts',
+            'Monthly visits and enquiries report',
+          ],
+          cta: "Let's talk",
+        },
+      ],
+    },
+    process: {
+      eyebrow: 'How I work',
+      title: 'From first chat to live website',
+      steps: [
+        { title: '15-minute chat', text: 'On WhatsApp, by phone or in person in the Marina Alta. Tell me about your business and goals.' },
+        { title: 'Proposal and fixed price', text: "You get what's included, timings and the final price. No small print." },
+        { title: 'Design and copy', text: 'I build the website or profile. You review and ask for changes.' },
+        { title: 'Launch and follow-up', text: "We go live and I show you how to get the most out of it. With a care plan, I handle the rest." },
+      ],
+    },
+    work: {
+      eyebrow: 'Work',
+      title: 'Recent work',
+      subtitle: "Websites and shops I've designed and built.",
+      visit: 'Visit site',
+      items: [
+        { name: 'Maison Lowrie', type: 'Fashion online store', text: "Shopify menswear store: design, catalogue, payments and marketing.", tag: 'E-commerce' },
+        { name: '20Mae', type: "Women's fashion brand", text: 'Brand launch and online store with a custom theme.', tag: 'E-commerce' },
+        { name: 'Solfy', type: 'Solar energy company', text: 'Lead-generation website for solar installations, with forms and clear calls to action.', tag: 'Lead gen' },
+        { name: 'Laundry & tourism services', type: 'My own business in Greece', text: 'Website, bookings and local marketing for a business that passed €250,000 in revenue.', tag: 'Local business' },
+      ],
+    },
+    about: {
+      eyebrow: 'About',
+      title: "Hi, I'm Lachlan",
+      paragraphs: [
+        'I grew up in Moraira and know Marina Alta businesses and their customers well, both local and international.',
+        "Before PureGrid I co-ran a service business in Greece that we grew past €250,000 in revenue, so I know what a local business needs: more calls, more bookings and fewer headaches.",
+        'Today I build websites, Google profiles and digital campaigns, and use AI automations to save businesses time on everyday admin.',
+      ],
+      facts: [
+        { value: 'EN · ES · IT', label: 'Languages' },
+        { value: '€250k+', label: 'Revenue of my previous business' },
+        { value: 'Marina Alta', label: 'Working locally' },
+      ],
+    },
+    faq: {
+      eyebrow: 'FAQ',
+      title: 'Frequently asked questions',
+      items: [
+        { q: 'How long does a website take?', a: 'A one-page site is usually ready 7–14 days after I have your text and photos.' },
+        { q: 'Is there a lock-in contract?', a: 'No. The care plan is monthly and you can cancel any time.' },
+        { q: "What if I don't have photos or text?", a: "I'll help write the copy in English and Spanish and guide you on photos." },
+        { q: 'Will I own the website?', a: 'Yes. The domain and content are yours.' },
+        { q: 'Do you only work in the Marina Alta?', a: 'I focus on the area because I like meeting clients in person, but I work with businesses across Spain.' },
+      ],
+    },
+    contact: {
+      eyebrow: 'Contact',
+      title: 'Tell me about your business',
+      subtitle: 'I reply personally, usually the same day.',
+      name: 'Your name',
+      business: 'Business name',
+      town: 'Town',
+      interest: "I'm interested in",
+      interestOptions: ['Google & Reviews', 'One-page website', 'Website + Care plan', 'Not sure yet'],
+      message: 'Message (optional)',
+      send: 'Send via WhatsApp',
+      note: 'WhatsApp will open with your message ready to send.',
+      waIntro: "Hi Lachlan, I'm writing from puregrid.es.",
+      or: 'Or if you prefer',
+      callUs: 'Call me',
+      emailUs: 'Email me',
+    },
+    footer: { tagline: 'Websites, Google and digital marketing for local businesses.', area: 'Moraira · Marina Alta · Alicante', rights: 'All rights reserved.' },
+    waFloat: 'Hi Lachlan, I have a question about PureGrid.',
+  },
+};
