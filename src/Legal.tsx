@@ -7,12 +7,12 @@ export const LEGAL_CITY = 'Moraira (Teulada), Alicante, España';
 
 export type LegalPage = 'aviso-legal' | 'privacidad' | 'cookies';
 
-const H = ({ children }: { children: React.ReactNode }) => <h2 className="mt-8 mb-3 text-xl font-bold text-white">{children}</h2>;
-const P = ({ children }: { children: React.ReactNode }) => <p className="mb-3 text-slate-300">{children}</p>;
+const H = ({ children }: { children: React.ReactNode }) => <h2 className="mt-10 mb-3 font-serif text-2xl font-medium text-ink">{children}</h2>;
+const P = ({ children }: { children: React.ReactNode }) => <p className="mb-3 leading-relaxed text-muted">{children}</p>;
 
 function Owner() {
   return (
-    <ul className="mb-3 list-disc space-y-1 pl-6 text-slate-300">
+    <ul className="mb-3 list-disc space-y-1 pl-6 text-muted">
       <li>Titular: {LEGAL_NAME} (PureGrid)</li>
       {LEGAL_NIF && <li>NIF/NIE: {LEGAL_NIF}</li>}
       <li>Domicilio: {LEGAL_CITY}</li>
@@ -79,13 +79,13 @@ const pages: Record<LegalPage, { title: string; body: React.ReactNode }> = {
 export default function Legal({ page, backLabel }: { page: LegalPage; backLabel: string }) {
   const p = pages[page];
   return (
-    <section className="px-5 pb-20 pt-32 lg:px-8">
+    <section className="px-6 pb-24 pt-36 lg:px-10">
       <div className="mx-auto max-w-3xl">
-        <a href="#" className="text-sm font-semibold text-sky-300 hover:text-sky-200">
+        <a href="#" className="eyebrow text-brass hover:text-ink">
           ← {backLabel}
         </a>
-        <h1 className="mt-6 mb-2 text-4xl font-extrabold text-white">{p.title}</h1>
-        <p className="mb-6 text-sm text-slate-400">Última actualización: diciembre de 2026</p>
+        <h1 className="mt-8 mb-2 font-serif text-5xl font-medium text-ink">{p.title}</h1>
+        <p className="mb-8 text-sm text-muted">Última actualización: diciembre de 2026</p>
         {p.body}
       </div>
     </section>

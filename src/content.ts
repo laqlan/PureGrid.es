@@ -61,12 +61,12 @@ export const content: Record<Lang, Content> = {
   es: {
     nav: { services: 'Servicios', packages: 'Precios', work: 'Proyectos', about: 'Quién soy', faq: 'Preguntas', contact: 'Contacto' },
     hero: {
-      eyebrow: 'Agencia web local · Marina Alta',
-      title1: 'Más clientes para tu negocio',
-      title2: 'desde Google y tu web',
+      eyebrow: 'Estudio digital · Marina Alta',
+      title1: 'Una presencia digital',
+      title2: 'a la altura de tu negocio',
       subtitle:
-        'Webs rápidas, perfil de Google optimizado y reseñas para negocios de Moraira, Jávea, Calpe, Benissa y Dénia. Precios cerrados, trato directo y en tu idioma: español, inglés o italiano.',
-      ctaPrimary: 'Ver precios',
+        'Webs, perfil de Google y reseñas para villas de alquiler, inmobiliarias, restaurantes, boutiques y clínicas de Moraira, Jávea, Calpe, Benissa y Dénia. Precio cerrado, trato directo y en tu idioma.',
+      ctaPrimary: 'Ver servicios',
       ctaSecondary: 'Escríbeme por WhatsApp',
       waText: 'Hola Lachlan, he visto PureGrid y me gustaría más información.',
       badges: ['Precio cerrado', 'Entrega en 7–14 días', 'Sin permanencia'],
@@ -205,12 +205,12 @@ export const content: Record<Lang, Content> = {
   en: {
     nav: { services: 'Services', packages: 'Pricing', work: 'Work', about: 'About', faq: 'FAQ', contact: 'Contact' },
     hero: {
-      eyebrow: 'Local web agency · Marina Alta',
-      title1: 'More customers for your business',
-      title2: 'from Google and your website',
+      eyebrow: 'Digital studio · Marina Alta',
+      title1: 'A digital presence',
+      title2: 'worthy of your business',
       subtitle:
-        'Fast websites, optimised Google profiles and reviews for businesses in Moraira, Jávea, Calpe, Benissa and Dénia. Fixed prices, direct contact, in your language: English, Spanish or Italian.',
-      ctaPrimary: 'See pricing',
+        'Websites, Google profiles and reviews for villa rentals, estate agents, restaurants, boutiques and clinics in Moraira, Jávea, Calpe, Benissa and Dénia. Fixed prices, direct contact, in your language.',
+      ctaPrimary: 'View services',
       ctaSecondary: 'Message me on WhatsApp',
       waText: 'Hi Lachlan, I saw PureGrid and would like more information.',
       badges: ['Fixed price', 'Delivered in 7–14 days', 'No lock-in'],
