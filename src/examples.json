@@ -1,0 +1,51 @@
+[
+  {
+    "slug": "inmobiliaria",
+    "sector": "Inmobiliaria",
+    "brand": "PureGrid Real Estate",
+    "title": "Propiedades con vistas al Mediterráneo",
+    "accent": "#b08d57"
+  },
+  {
+    "slug": "restaurante",
+    "sector": "Restaurante",
+    "brand": "PureGrid Restaurante",
+    "title": "Arroces, pescado del día y atardeceres",
+    "accent": "#b5532f"
+  },
+  {
+    "slug": "cafe",
+    "sector": "Cafetería",
+    "brand": "PureGrid Café",
+    "title": "Buen café, bollería del día y calma",
+    "accent": "#c27c4b"
+  },
+  {
+    "slug": "villas",
+    "sector": "Alquiler vacacional",
+    "brand": "PureGrid Villas",
+    "title": "Tu villa frente al mar, sin preocupaciones",
+    "accent": "#c29b62"
+  },
+  {
+    "slug": "clinica",
+    "sector": "Clínica estética",
+    "brand": "PureGrid Clinic",
+    "title": "Resultados naturales, en manos expertas",
+    "accent": "#a88a7c"
+  },
+  {
+    "slug": "charter",
+    "sector": "Chárter náutico",
+    "brand": "PureGrid Charter",
+    "title": "Calas secretas, agua turquesa y un día perfecto",
+    "accent": "#18a3b5"
+  },
+  {
+    "slug": "reformas",
+    "sector": "Reformas y oficios",
+    "brand": "PureGrid Reformas",
+    "title": "Reformas bien hechas, a tiempo y sin sorpresas",
+    "accent": "#d0692e"
+  }
+]

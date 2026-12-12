@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { content, EMAIL, Lang, PHONE_DISPLAY, PHONE_WA, waLink } from './content';
 import Legal, { LegalPage } from './Legal';
+import examples from './examples.json';
 
 const LEGAL_PAGES: LegalPage[] = ['aviso-legal', 'privacidad', 'cookies'];
 const readRoute = () => window.location.hash.replace('#', '');
@@ -107,10 +108,10 @@ export default function App() {
   };
 
   const navItems: [string, string][] = [
+    ['ejemplos', t.nav.examples],
     ['packages', t.nav.packages],
     ['work', t.nav.work],
     ['about', t.nav.about],
-    ['faq', t.nav.faq],
   ];
 
   const submit = (e: React.FormEvent) => {
@@ -231,6 +232,36 @@ export default function App() {
             </div>
           </section>
 
+          {/* Examples */}
+          <section id="ejemplos" className="overflow-hidden px-6 py-24 lg:px-10 lg:py-32">
+            <div className="mx-auto max-w-7xl">
+              <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+                <Heading eyebrow={t.examples.eyebrow} title={t.examples.title} intro={t.examples.subtitle} />
+              </div>
+              <div className="-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-8 overflow-x-auto px-6 pb-6 lg:scroll-px-10 [scrollbar-width:thin] lg:-mx-10 lg:px-10">
+                {examples.map((ex) => (
+                  <div key={ex.slug} className="w-[230px] flex-none snap-start sm:w-[250px]">
+                    <a href={`/ejemplos/${ex.slug}/`} target="_blank" rel="noopener" className="group block" aria-label={`${ex.brand} · ${t.examples.live}`}>
+                      <div className="relative rounded-[2.4rem] bg-ink p-[9px] shadow-[0_30px_60px_-25px_rgba(22,24,29,0.45)] transition-transform duration-500 group-hover:-translate-y-2">
+                        <div className="absolute left-1/2 top-[13px] z-10 h-[18px] w-[76px] -translate-x-1/2 rounded-full bg-ink" />
+                        <div className="overflow-hidden rounded-[1.9rem] bg-paper">
+                          <img src={`/img/ejemplos/${ex.slug}.webp`} alt={`${ex.brand}: ${ex.title}`} loading="lazy" width={540} height={1169} className="block aspect-[390/844] w-full object-cover object-top" />
+                        </div>
+                      </div>
+                    </a>
+                    <p className="eyebrow mt-6" style={{ color: ex.accent }}>{ex.sector}</p>
+                    <h3 className="mt-2 font-serif text-2xl text-ink">{ex.brand}</h3>
+                    <a href={`/ejemplos/${ex.slug}/`} target="_blank" rel="noopener" className="mt-4 inline-flex items-center gap-2 border-b border-ink pb-1 text-[12px] font-semibold tracking-[0.16em] text-ink uppercase transition-colors hover:border-brass hover:text-brass">
+                      {t.examples.live} <Arrow />
+                    </a>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-6 text-sm text-muted">{t.examples.note}</p>
+            </div>
+          </section>
+
+
           <section id="packages" className="bg-ivory px-6 py-24 lg:px-10 lg:py-32">
             <div className="mx-auto max-w-7xl">
               <Heading eyebrow={t.packages.eyebrow} title={t.packages.title} intro={t.packages.subtitle} />
@@ -261,6 +292,16 @@ export default function App() {
                     </a>
                   </article>
                 ))}
+              </div>
+              <div className="mt-6 flex flex-col gap-6 border border-line bg-paper p-8 md:flex-row md:items-center md:justify-between md:p-9">
+                <div className="max-w-2xl">
+                  <p className="eyebrow text-brass">{t.packages.care.name}</p>
+                  <p className="mt-3 font-serif text-3xl text-ink">{t.packages.care.price}</p>
+                  <p className="mt-2 leading-relaxed text-muted">{t.packages.care.text}</p>
+                </div>
+                <a href={waLink(t.packages.waText(t.packages.care.name))} target="_blank" rel="noopener noreferrer" className="inline-flex flex-none items-center justify-center gap-3 border border-ink px-6 py-4 text-[12px] font-semibold tracking-[0.2em] text-ink uppercase transition-colors hover:bg-ink hover:text-ivory">
+                  {t.packages.care.cta} <Arrow />
+                </a>
               </div>
               <p className="mt-8 text-sm text-muted">{t.packages.vat}</p>
             </div>

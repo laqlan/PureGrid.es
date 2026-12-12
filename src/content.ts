@@ -19,7 +19,7 @@ type Pkg = {
 };
 
 type Content = {
-  nav: { services: string; packages: string; work: string; about: string; faq: string; contact: string };
+  nav: { services: string; examples: string; packages: string; work: string; about: string; faq: string; contact: string };
   hero: {
     eyebrow: string;
     title1: string;
@@ -31,7 +31,8 @@ type Content = {
     badges: string[];
   };
   problem: { eyebrow: string; title: string; items: { title: string; text: string }[] };
-  packages: { eyebrow: string; title: string; subtitle: string; vat: string; items: Pkg[]; waText: (name: string) => string };
+  packages: { eyebrow: string; title: string; subtitle: string; vat: string; care: { name: string; price: string; text: string; cta: string }; items: Pkg[]; waText: (name: string) => string };
+  examples: { eyebrow: string; title: string; subtitle: string; live: string; note: string };
   process: { eyebrow: string; title: string; steps: { title: string; text: string }[] };
   work: { eyebrow: string; title: string; subtitle: string; items: { name: string; type: string; text: string; url?: string; tag: string }[]; visit: string };
   about: { eyebrow: string; title: string; paragraphs: string[]; facts: { value: string; label: string }[] };
@@ -59,7 +60,7 @@ type Content = {
 
 export const content: Record<Lang, Content> = {
   es: {
-    nav: { services: 'Servicios', packages: 'Precios', work: 'Proyectos', about: 'Quién soy', faq: 'Preguntas', contact: 'Contacto' },
+    nav: { services: 'Servicios', examples: 'Ejemplos', packages: 'Precios', work: 'Proyectos', about: 'Quién soy', faq: 'Preguntas', contact: 'Contacto' },
     hero: {
       eyebrow: 'Estudio digital · Marina Alta',
       title1: 'Una presencia digital',
@@ -69,7 +70,7 @@ export const content: Record<Lang, Content> = {
       ctaPrimary: 'Ver servicios',
       ctaSecondary: 'Escríbeme por WhatsApp',
       waText: 'Hola Lachlan, he visto PureGrid y me gustaría más información.',
-      badges: ['Precio cerrado', 'Entrega en 7–14 días', 'Sin permanencia'],
+      badges: ['Precio cerrado', 'Webs listas en 5 días', 'Sin permanencia'],
     },
     problem: {
       eyebrow: 'Por qué importa',
@@ -82,58 +83,66 @@ export const content: Record<Lang, Content> = {
     },
     packages: {
       eyebrow: 'Precios',
-      title: 'Tres paquetes claros. Sin sorpresas.',
+      title: 'Precios claros. Sin sorpresas.',
       subtitle: 'Elige el punto de partida. Todo se puede ampliar más adelante.',
-      vat: 'Precios sin IVA. Dominio y alojamiento del primer año incluidos en los paquetes web.',
+      vat: 'Precios sin IVA. Después del primer año, dominio y alojamiento: 60 €/año.',
+      care: { name: 'Plan de mantenimiento', price: '49 €/mes', text: 'Cambios cuando los necesites, publicaciones mensuales en Google, respuesta a reseñas e informe mensual. Opcional y sin permanencia.', cta: 'Me interesa' },
       waText: (name) => `Hola Lachlan, me interesa el paquete "${name}" de PureGrid.`,
       items: [
         {
+          id: 'web',
+          name: 'Web Express',
+          price: '190 €',
+          priceNote: 'precio de lanzamiento',
+          tagline: 'Tu negocio online en 5 días.',
+          features: [
+            'Web de una página, rápida y adaptada al móvil',
+            'Botones de llamada, WhatsApp y cómo llegar',
+            'En español e inglés',
+            'SEO local básico',
+            'Dominio y alojamiento el primer año',
+          ],
+          cta: 'La quiero',
+        },
+        {
+          id: 'bundle',
+          name: 'Web + Google',
+          price: '350 €',
+          priceNote: 'ahorras 80 €',
+          tagline: 'La combinación que más clientes trae.',
+          features: [
+            'Todo lo de Web Express',
+            'Perfil de Empresa en Google completo y verificado',
+            'Fotos, horarios, servicios y categorías optimizados',
+            'Tarjeta QR y enlace para pedir reseñas',
+            'Web y Google conectados entre sí',
+          ],
+          cta: 'Empezar',
+          highlight: true,
+        },
+        {
           id: 'google',
           name: 'Google y Reseñas',
-          price: '149 €',
+          price: '240 €',
           priceNote: 'pago único',
           tagline: 'Aparece en Google Maps y gana confianza.',
           features: [
-            'Alta o revisión completa de tu Perfil de Empresa en Google',
-            'Categorías, horarios, servicios y fotos optimizados',
+            'Alta o revisión completa de tu Perfil de Empresa',
+            'Verificación con Google',
             'Descripción en español e inglés',
-            'Enlace y tarjeta QR para pedir reseñas',
+            'Tarjeta QR y enlace para pedir reseñas',
             'Plantillas de respuesta a reseñas',
           ],
           cta: 'Lo quiero',
         },
-        {
-          id: 'web',
-          name: 'Web de una página',
-          price: '390 €',
-          priceNote: 'desde · pago único',
-          tagline: 'Tu negocio, claro y profesional, en una página.',
-          features: [
-            'Diseño a medida, rápido y adaptado al móvil',
-            'Botones de llamada, WhatsApp y cómo llegar',
-            'Hasta 2 idiomas (español + inglés)',
-            'SEO local básico y conexión con Google',
-            'Dominio y alojamiento el primer año',
-          ],
-          cta: 'Pedir presupuesto',
-          highlight: true,
-        },
-        {
-          id: 'care',
-          name: 'Web + Mantenimiento',
-          price: '590 €',
-          priceNote: 'desde + 39 €/mes',
-          tagline: 'Web completa y alguien que la cuida cada mes.',
-          features: [
-            'Web de varias secciones o páginas',
-            'Perfil de Google y reseñas incluidos',
-            'Cambios y actualizaciones cada mes',
-            'Publicaciones mensuales en Google',
-            'Informe mensual de visitas y contactos',
-          ],
-          cta: 'Hablemos',
-        },
       ],
+    },
+    examples: {
+      eyebrow: 'Ejemplos',
+      title: 'Webs pensadas para negocios de la Costa Blanca',
+      subtitle: 'Siete ejemplos con marca PureGrid. Desliza, elige tu sector y ábrelo en vivo.',
+      live: 'Ver ejemplo en vivo',
+      note: 'Negocios ficticios creados por PureGrid como muestra.',
     },
     process: {
       eyebrow: 'Cómo trabajo',
@@ -175,7 +184,7 @@ export const content: Record<Lang, Content> = {
       eyebrow: 'Preguntas',
       title: 'Preguntas frecuentes',
       items: [
-        { q: '¿Cuánto tarda una web?', a: 'Una web de una página suele estar lista en 7–14 días desde que tengo tus textos y fotos.' },
+        { q: '¿Cuánto tarda una web?', a: 'Una Web Express está lista en unos 5 días desde que tengo tus textos y fotos.' },
         { q: '¿Tengo que firmar permanencia?', a: 'No. El mantenimiento es mensual y puedes cancelarlo cuando quieras.' },
         { q: '¿Y si no tengo fotos ni textos?', a: 'Te ayudo a redactar los textos en español e inglés y te oriento con las fotos.' },
         { q: '¿La web será mía?', a: 'Sí. El dominio y el contenido son tuyos.' },
@@ -190,7 +199,7 @@ export const content: Record<Lang, Content> = {
       business: 'Nombre del negocio',
       town: 'Población',
       interest: 'Me interesa',
-      interestOptions: ['Google y Reseñas', 'Web de una página', 'Web + Mantenimiento', 'No lo sé todavía'],
+      interestOptions: ['Web Express', 'Web + Google', 'Google y Reseñas', 'Plan de mantenimiento', 'No lo sé todavía'],
       message: 'Mensaje (opcional)',
       send: 'Enviar por WhatsApp',
       note: 'Al enviar se abrirá WhatsApp con tu mensaje listo.',
@@ -203,7 +212,7 @@ export const content: Record<Lang, Content> = {
     waFloat: 'Hola Lachlan, tengo una pregunta sobre PureGrid.',
   },
   en: {
-    nav: { services: 'Services', packages: 'Pricing', work: 'Work', about: 'About', faq: 'FAQ', contact: 'Contact' },
+    nav: { services: 'Services', examples: 'Examples', packages: 'Pricing', work: 'Work', about: 'About', faq: 'FAQ', contact: 'Contact' },
     hero: {
       eyebrow: 'Digital studio · Marina Alta',
       title1: 'A digital presence',
@@ -213,7 +222,7 @@ export const content: Record<Lang, Content> = {
       ctaPrimary: 'View services',
       ctaSecondary: 'Message me on WhatsApp',
       waText: 'Hi Lachlan, I saw PureGrid and would like more information.',
-      badges: ['Fixed price', 'Delivered in 7–14 days', 'No lock-in'],
+      badges: ['Fixed price', 'Websites ready in 5 days', 'No lock-in'],
     },
     problem: {
       eyebrow: 'Why it matters',
@@ -226,58 +235,66 @@ export const content: Record<Lang, Content> = {
     },
     packages: {
       eyebrow: 'Pricing',
-      title: 'Three clear packages. No surprises.',
+      title: 'Clear prices. No surprises.',
       subtitle: 'Pick a starting point. Everything can grow later.',
-      vat: 'Prices exclude VAT. Domain and first-year hosting included in website packages.',
+      vat: 'Prices exclude VAT. After the first year, domain and hosting: €60/year.',
+      care: { name: 'Care plan', price: '€49/month', text: 'Changes whenever you need them, monthly Google posts, review replies and a monthly report. Optional, no lock-in.', cta: "I'm interested" },
       waText: (name) => `Hi Lachlan, I'm interested in the PureGrid "${name}" package.`,
       items: [
         {
-          id: 'google',
-          name: 'Google & Reviews',
-          price: '€149',
-          priceNote: 'one-off',
-          tagline: 'Show up on Google Maps and build trust.',
+          id: 'web',
+          name: 'Web Express',
+          price: '€190',
+          priceNote: 'launch price',
+          tagline: 'Your business online in 5 days.',
           features: [
-            'Set-up or full review of your Google Business Profile',
-            'Optimised categories, hours, services and photos',
-            'Description in English and Spanish',
-            'Review link and QR card',
-            'Review-reply templates',
+            'One-page website, fast and mobile-first',
+            'Call, WhatsApp and directions buttons',
+            'In English and Spanish',
+            'Basic local SEO',
+            'Domain and hosting for the first year',
           ],
           cta: 'I want this',
         },
         {
-          id: 'web',
-          name: 'One-page website',
-          price: '€390',
-          priceNote: 'from · one-off',
-          tagline: 'Your business, clear and professional, on one page.',
+          id: 'bundle',
+          name: 'Website + Google',
+          price: '€350',
+          priceNote: 'save €80',
+          tagline: 'The combination that brings the most customers.',
           features: [
-            'Custom design, fast and mobile-first',
-            'Call, WhatsApp and directions buttons',
-            'Up to 2 languages (English + Spanish)',
-            'Basic local SEO and Google connection',
-            'Domain and hosting for the first year',
+            'Everything in Web Express',
+            'Complete, verified Google Business Profile',
+            'Optimised photos, hours, services and categories',
+            'QR card and link to collect reviews',
+            'Website and Google linked together',
           ],
-          cta: 'Get a quote',
+          cta: 'Get started',
           highlight: true,
         },
         {
-          id: 'care',
-          name: 'Website + Care plan',
-          price: '€590',
-          priceNote: 'from + €39/month',
-          tagline: 'A full website and someone looking after it every month.',
+          id: 'google',
+          name: 'Google & Reviews',
+          price: '€240',
+          priceNote: 'one-off',
+          tagline: 'Show up on Google Maps and build trust.',
           features: [
-            'Multi-section or multi-page website',
-            'Google profile and reviews included',
-            'Monthly changes and updates',
-            'Monthly Google posts',
-            'Monthly visits and enquiries report',
+            'Set-up or full review of your Business Profile',
+            'Verification with Google',
+            'Description in English and Spanish',
+            'QR card and link to collect reviews',
+            'Review-reply templates',
           ],
-          cta: "Let's talk",
+          cta: 'I want this',
         },
       ],
+    },
+    examples: {
+      eyebrow: 'Examples',
+      title: 'Websites made for Costa Blanca businesses',
+      subtitle: 'Seven PureGrid-branded examples. Swipe, pick your sector and open it live.',
+      live: 'See example live',
+      note: 'Fictional businesses created by PureGrid as samples.',
     },
     process: {
       eyebrow: 'How I work',
@@ -319,7 +336,7 @@ export const content: Record<Lang, Content> = {
       eyebrow: 'FAQ',
       title: 'Frequently asked questions',
       items: [
-        { q: 'How long does a website take?', a: 'A one-page site is usually ready 7–14 days after I have your text and photos.' },
+        { q: 'How long does a website take?', a: 'A Web Express site is ready about 5 days after I have your text and photos.' },
         { q: 'Is there a lock-in contract?', a: 'No. The care plan is monthly and you can cancel any time.' },
         { q: "What if I don't have photos or text?", a: "I'll help write the copy in English and Spanish and guide you on photos." },
         { q: 'Will I own the website?', a: 'Yes. The domain and content are yours.' },
@@ -334,7 +351,7 @@ export const content: Record<Lang, Content> = {
       business: 'Business name',
       town: 'Town',
       interest: "I'm interested in",
-      interestOptions: ['Google & Reviews', 'One-page website', 'Website + Care plan', 'Not sure yet'],
+      interestOptions: ['Web Express', 'Website + Google', 'Google & Reviews', 'Care plan', 'Not sure yet'],
       message: 'Message (optional)',
       send: 'Send via WhatsApp',
       note: 'WhatsApp will open with your message ready to send.',
