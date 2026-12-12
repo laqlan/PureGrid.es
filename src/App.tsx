@@ -384,7 +384,7 @@ export default function App() {
               <div className="lg:col-span-5">
                 <figure className="relative">
                   <div className="absolute -bottom-5 -left-5 hidden h-full w-full border border-brass/40 lg:block" />
-                  <img src="/img/lachlan.webp" alt="Lachlan Richardson, PureGrid" loading="lazy" className="relative aspect-[4/5] w-full object-cover object-top" />
+                  <img src="/img/lachlan.webp" srcSet="/img/lachlan-sm.webp 640w, /img/lachlan.webp 1168w" sizes="(max-width: 1024px) 100vw, 40vw" width={1168} height={880} alt="Lachlan Richardson, PureGrid, reunido con clientes" loading="lazy" className="relative aspect-[4/3] w-full object-cover object-[45%_center]" />
                   <figcaption className="eyebrow mt-4 text-muted">Lachlan Richardson · Moraira</figcaption>
                 </figure>
               </div>
