@@ -1,5 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" fill="#16181d"/>
-  <rect x="5" y="5" width="54" height="54" fill="none" stroke="#9a7b4f" stroke-width="1.5"/>
-  <text x="32" y="42" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="27" font-weight="500" fill="#f6f3ee" letter-spacing="1">PG</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" fill="#fbfaf7"/>
+  <rect x="2" y="2" width="60" height="60" stroke="#16181d" stroke-width="2.4"/>
+  <path d="M17 2V62M32 2V62M47 2V62M2 17H62M2 32H62M2 47H62" stroke="#16181d" stroke-opacity="0.25" stroke-width="1.6"/>
+  <path d="M17 62V17H24A15 15 0 0 1 24 47H17" stroke="#9a7b4f" stroke-width="4" stroke-linecap="square"/>
+  <path d="M57.6 36.4A15 15 0 1 0 62 47H49" stroke="#9a7b4f" stroke-width="4" stroke-linecap="square"/>
 </svg>

@@ -154,7 +154,7 @@ export const content: Record<Lang, Content> = {
         { name: 'Maison Lowrie', url: 'https://maisonlowrie.com', type: 'Tienda online de moda', text: 'Tienda Shopify de moda masculina: diseño, catálogo, pagos y marketing.', tag: 'E-commerce' },
         { name: '20Mae', url: 'https://twentymae.com', type: 'Marca de moda femenina', text: 'Lanzamiento de marca y tienda online con tema a medida.', tag: 'E-commerce' },
         { name: 'Solfy', type: 'Empresa de energía solar', text: 'Web de captación de clientes para instalaciones solares, con formularios y llamadas a la acción.', tag: 'Captación' },
-        { name: 'Lavandería y servicios turísticos', type: 'Negocio propio en Grecia', text: 'Web, reservas y marketing local para un negocio que superó los 250.000 € de facturación.', tag: 'Negocio local' },
+        { name: 'Lavandería y servicios turísticos', type: 'Negocio propio en Grecia', text: 'Web, reservas y marketing local para nuestro negocio de servicios turísticos.', tag: 'Negocio local' },
       ],
     },
     about: {
@@ -162,12 +162,12 @@ export const content: Record<Lang, Content> = {
       title: 'Hola, soy Lachlan',
       paragraphs: [
         'Crecí en Moraira y conozco bien a los negocios de la Marina Alta y a sus clientes, tanto locales como internacionales.',
-        'Antes de PureGrid cogestioné un negocio de servicios en Grecia que llevamos a más de 250.000 € de facturación, así que sé lo que necesita un negocio local: más llamadas, más reservas y menos complicaciones.',
+        'Antes de PureGrid cogestioné un negocio de servicios para alojamientos turísticos en Grecia. Allí aprendí lo que de verdad necesita un negocio local: que suene el teléfono, que lleguen las reservas y que todo funcione sin complicaciones.',
         'Hoy diseño webs, perfiles de Google y campañas digitales, y uso automatizaciones con IA para que los negocios ahorren tiempo en tareas del día a día.',
       ],
       facts: [
         { value: 'ES · EN · IT', label: 'Idiomas' },
-        { value: '250k+ €', label: 'Facturación de mi negocio anterior' },
+        { value: 'Trato directo', label: 'Hablas siempre conmigo' },
         { value: 'Marina Alta', label: 'Trabajo en la zona' },
       ],
     },
@@ -298,7 +298,7 @@ export const content: Record<Lang, Content> = {
         { name: 'Maison Lowrie', url: 'https://maisonlowrie.com', type: 'Fashion online store', text: "Shopify menswear store: design, catalogue, payments and marketing.", tag: 'E-commerce' },
         { name: '20Mae', url: 'https://twentymae.com', type: "Women's fashion brand", text: 'Brand launch and online store with a custom theme.', tag: 'E-commerce' },
         { name: 'Solfy', type: 'Solar energy company', text: 'Lead-generation website for solar installations, with forms and clear calls to action.', tag: 'Lead gen' },
-        { name: 'Laundry & tourism services', type: 'My own business in Greece', text: 'Website, bookings and local marketing for a business that passed €250,000 in revenue.', tag: 'Local business' },
+        { name: 'Laundry & tourism services', type: 'My own business in Greece', text: 'Website, bookings and local marketing for our tourism services business.', tag: 'Local business' },
       ],
     },
     about: {
@@ -306,12 +306,12 @@ export const content: Record<Lang, Content> = {
       title: "Hi, I'm Lachlan",
       paragraphs: [
         'I grew up in Moraira and know Marina Alta businesses and their customers well, both local and international.',
-        "Before PureGrid I co-ran a service business in Greece that we grew past €250,000 in revenue, so I know what a local business needs: more calls, more bookings and fewer headaches.",
+        'Before PureGrid I co-ran a service business for holiday accommodation in Greece. It taught me what a local business really needs: the phone ringing, bookings coming in and everything running smoothly.',
         'Today I build websites, Google profiles and digital campaigns, and use AI automations to save businesses time on everyday admin.',
       ],
       facts: [
         { value: 'EN · ES · IT', label: 'Languages' },
-        { value: '€250k+', label: 'Revenue of my previous business' },
+        { value: 'Direct contact', label: 'You always deal with me' },
         { value: 'Marina Alta', label: 'Working locally' },
       ],
     },

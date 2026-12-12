@@ -17,10 +17,22 @@ const Arrow = ({ className = 'h-4 w-4' }: { className?: string }) => (
   </svg>
 );
 
+export function Mark({ light = false, className = 'h-9 w-9' }: { light?: boolean; className?: string }) {
+  const accent = light ? '#e2cfa8' : '#9a7b4f';
+  return (
+    <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth={1.6} className={className} aria-hidden="true">
+      <rect x="2" y="2" width="60" height="60" />
+      <path d="M17 2V62M32 2V62M47 2V62M2 17H62M2 32H62M2 47H62" strokeOpacity={0.28} />
+      <path d="M17 62V17H24A15 15 0 0 1 24 47H17" stroke={accent} strokeWidth={3} strokeLinecap="square" />
+      <path d="M57.6 36.4A15 15 0 1 0 62 47H49" stroke={accent} strokeWidth={3} strokeLinecap="square" />
+    </svg>
+  );
+}
+
 export function Wordmark({ light = false }: { light?: boolean }) {
   return (
-    <span className={`flex items-center gap-3 ${light ? 'text-ivory' : 'text-ink'}`}>
-      <span className={`flex h-8 w-8 items-center justify-center border ${light ? 'border-ivory/60' : 'border-ink/70'} font-serif text-[15px] font-medium tracking-wide`}>PG</span>
+    <span className={`flex items-center gap-3.5 ${light ? 'text-ivory' : 'text-ink'}`}>
+      <Mark light={light} />
       <span className="font-serif text-[22px] font-medium uppercase tracking-[0.32em]">Puregrid</span>
     </span>
   );
@@ -329,7 +341,11 @@ export default function App() {
                 </dl>
               </div>
               <div className="lg:col-span-5">
-                <img src="/img/street.webp" alt="" loading="lazy" className="aspect-[3/4] w-full object-cover object-[65%_center]" />
+                <figure className="relative">
+                  <div className="absolute -bottom-5 -left-5 hidden h-full w-full border border-brass/40 lg:block" />
+                  <img src="/img/lachlan.webp" alt="Lachlan Richardson, PureGrid" loading="lazy" className="relative aspect-[4/5] w-full object-cover object-top" />
+                  <figcaption className="eyebrow mt-4 text-muted">Lachlan Richardson · Moraira</figcaption>
+                </figure>
               </div>
             </div>
           </section>
