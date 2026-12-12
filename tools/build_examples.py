@@ -354,7 +354,7 @@ def page(s):
 """
 
 
-CUSTOM = {"inmobiliaria", "restaurante", "cafe"}  # built by its own script (tools/build_realestate.py)
+CUSTOM = {"inmobiliaria", "restaurante", "cafe", "clinica"}  # built by its own script (tools/build_realestate.py)
 
 
 def main():
