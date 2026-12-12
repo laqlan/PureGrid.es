@@ -354,6 +354,9 @@ def page(s):
 """
 
 
+CUSTOM = {"inmobiliaria"}  # built by its own script (tools/build_realestate.py)
+
+
 def main():
     (OUT).mkdir(parents=True, exist_ok=True)
     (OUT / "ex.css").write_text(" ".join(CSS.split()), encoding="utf-8")
@@ -361,7 +364,8 @@ def main():
     for s in SITES:
         d = OUT / s["slug"]
         d.mkdir(exist_ok=True)
-        (d / "index.html").write_text(page(s), encoding="utf-8")
+        if s["slug"] not in CUSTOM:
+            (d / "index.html").write_text(page(s), encoding="utf-8")
         meta.append({"slug": s["slug"], "sector": s["sector"], "brand": f"{s['brand']} {s['sub']}", "title": s["title"], "accent": s["accent"]})
     (ROOT / "src" / "examples.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
     print("built", len(SITES), "examples")
