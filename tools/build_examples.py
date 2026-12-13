@@ -135,7 +135,7 @@ SITES = [
         "wa_cta": "Consultar fechas",
     },
     {
-        "slug": "clinica", "brand": "PureGrid", "sub": "Clinic", "sector": "Clínica estética",
+        "slug": "clinica", "brand": "PureGrid", "sub": "Clinic", "sector": "Belleza y bienestar",
         "font": "cormorant", "bg": "#fbf8f6", "ink": "#2f2a28", "accent": "#a88a7c", "soft": "#f1e9e4", "dark": "#3a3330",
         "img": "clinic", "nav": ["Tratamientos", "Equipo", "Precios", "Cita"],
         "eyebrow": "Medicina estética y bienestar · Calpe",
@@ -354,7 +354,7 @@ def page(s):
 """
 
 
-CUSTOM = {"inmobiliaria", "restaurante", "cafe", "clinica"}  # built by its own script (tools/build_realestate.py)
+CUSTOM = {"inmobiliaria", "restaurante", "cafe", "clinica", "charter"}  # built by its own script (tools/build_realestate.py)
 
 
 def main():
